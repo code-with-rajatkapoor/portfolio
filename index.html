@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/292988060?v=4" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://code-with-rajatkapoor.github.io/portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%234f46e5'/%3E%3Ctext x='50' y='60' font-family='Arial, sans-serif' font-size='50' text-anchor='middle' fill='white' font-weight='bold'%3E RK %3C/text%3E%3C/svg%3E" />
   <script type="application/ld+json">
    {
      "@context": "https://schema.org",
@@ -366,8 +367,6 @@
       opacity: 0.9;
       transition: width 0.08s linear;
     }
-    .scroll-progress.dark-mode { background: linear-gradient(90deg, #818cf8, #a78bfa, #22d3ee); }
-
     .theme-icon { transition: opacity 0.2s ease; }
 
     .skill-item { margin-bottom: 1rem; }
@@ -383,6 +382,96 @@
       transition: width 1s ease;
     }
     .skill-track .fill.off { background: linear-gradient(90deg, #94a3b8, #cbd5e1); }
+
+    /* ---------- External link indicator ---------- */
+    .external-link-indicator {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      margin-left: 2px;
+      background: currentColor;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8%3C/path%3E%3Cpolyline points='15 3 21 3 21 9'%3E%3Cpolyline points='10 14 21 3 3 21'%3E%3C/svg%3E");
+      mask-size: contain;
+    }
+
+    /* ---------- Case Study Modal ---------- */
+    .case-study-modal {
+      display: none;
+    }
+    .case-study-modal.flex {
+      display: flex;
+    }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+    }
+    .modal-content {
+      position: relative;
+      margin: auto;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 1.5rem;
+      border: 1px solid var(--line);
+      box-shadow: var(--lift);
+      padding: 2.5rem;
+      animation: modalEnter 0.3s ease-out;
+    }
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.75rem;
+      background: white;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+      z-index: 52;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .modal-close:hover { background: #f1f5f9; }
+    .modal-close span {
+      font-size: 1.5rem;
+      line-height: 1;
+      color: #64748b;
+    }
+    .modal-body h3 { margin-top: 1rem; }
+    .modal-body p { margin-bottom: 1rem; }
+    .modal-tags { margin: 1.5rem 0; }
+    .modal-tags span {
+      display: inline-block;
+      margin-bottom: 0.5rem;
+      margin-right: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ---------- Print-friendly CSS ---------- */
+    @media print {
+      body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header#nav, #scrollProgress, #particles, .reveal { display: none !important; }
+      .project-card { break-inside: avoid; border: 1px solid #000 !important; }
+      a::after { content: " (" attr(href) ")"; font-size: 0.8rem; color: #000; }
+      .no-print { display: none !important; }
+    }
 
     .testimonials { padding: 6rem 0; }
     .testimonial-card { max-width: 860px; margin: 0 auto; }
@@ -481,7 +570,7 @@
           <a href="#education" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-white hover:text-brand-700 hover:shadow-soft transition">Education</a>
           <a href="#projects" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-white hover:text-brand-700 hover:shadow-soft transition">Projects</a>
           <a href="#achievements" class="rounded-lg px-3 py-2 text-slate-600 hover:bg-white hover:text-brand-700 hover:shadow-soft transition">Highlights</a>
-          <a href="#contact" class="ml-2 rounded-xl bg-slate-900 px-4 py-2 font-medium text-white hover:bg-brand-700 transition">Contact</a>
+          <a href="#contact" class="ml-2 rounded-xl bg-brand-600 px-4 py-2 font-medium text-white hover:bg-brand-700 transition">Contact</a>
         </div>
 
         <div class="flex items-center gap-2">
@@ -558,9 +647,13 @@
           </div>
 
           <div class="reveal mt-9 flex flex-wrap items-center gap-3">
-            <a href="#projects" class="group inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 shadow-soft transition">
+            <a href="#projects" class="group inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 shadow-soft transition">
               View my projects
               <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/rajat2557" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 shadow-soft transition">
+              Download Resume
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M19 7L16 4M13 5L16 4M9 17L12 14M5 5l7 7"/></svg>
             </a>
             <a href="#contact" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-soft transition hover:border-brand-200 hover:text-brand-700">
               Contact me
@@ -755,23 +848,23 @@
             </div>
             <div class="mt-6 space-y-5">
               <div class="skill-item">
-                <div class="skill-label"><span>JavaScript</span><span class="text-xs text-slate-400">45%</span></div>
+                <div class="skill-label"><span>JavaScript</span> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Learning</span></span><span class="text-xs text-slate-400">45%</span></div>
                 <div class="skill-track"><div class="fill off" style="width:45%"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>Node.js &amp; Express</span><span class="text-xs text-slate-400">35%</span></div>
+                <div class="skill-label"><span>Node.js &amp; Express</span> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Learning</span></span><span class="text-xs text-slate-400">35%</span></div>
                 <div class="skill-track"><div class="fill off" style="width:35%"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>SQLite / SQL</span><span class="text-xs text-slate-400">40%</span></div>
+                <div class="skill-label"><span>SQLite / SQL</span> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Learning</span></span><span class="text-xs text-slate-400">40%</span></div>
                 <div class="skill-track"><div class="fill off" style="width:40%"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>Data Structures</span><span class="text-xs text-slate-400">30%</span></div>
+                <div class="skill-label"><span>Data Structures</span> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Learning</span></span><span class="text-xs text-slate-400">30%</span></div>
                 <div class="skill-track"><div class="fill off" style="width:30%"></div></div>
               </div>
               <div class="skill-item">
-                <div class="skill-label"><span>DBMS</span><span class="text-xs text-slate-400">30%</span></div>
+                <div class="skill-label"><span>DBMS</span> <span class="rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Learning</span></span><span class="text-xs text-slate-400">30%</span></div>
                 <div class="skill-track"><div class="fill off" style="width:30%"></div></div>
               </div>
             </div>
@@ -886,10 +979,6 @@
               <span class="rounded-md bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">JavaScript</span>
               <span class="rounded-md bg-white px-2.5 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">Express</span>
             </div>
-            <div class="mt-5 flex gap-4 border-t border-slate-200 pt-4 text-xs font-medium">
-              <a href="https://github.com/code-with-rajatkapoor/campus-dash-tv" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="codeLink">Code →</a>
-              <a href="https://campus-dash-tv.onrender.com/" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="liveLink">Live →</a>
-            </div>
           </article>
 
           <!-- CleanConnect AI -->
@@ -914,10 +1003,6 @@
               <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">Express</span>
               <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">SQLite</span>
               <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">JS</span>
-            </div>
-            <div class="mt-5 flex gap-4 border-t border-slate-200 pt-4 text-xs font-medium">
-              <a href="https://github.com/code-with-rajatkapoor/municipal-corporation" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="codeLink">Code →</a>
-              <a href="https://code-with-rajatkapoor.github.io/municipal-corporation/" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="liveLink">Demo →</a>
             </div>
           </article>
 
@@ -944,9 +1029,23 @@
               <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">Tailwind CSS</span>
               <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">Supabase</span>
             </div>
-            <div class="mt-5 flex gap-4 border-t border-slate-200 pt-4 text-xs font-medium">
-              <a href="https://github.com/code-with-rajatkapoor/scamguard" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="codeLink">Code →</a>
-              <a href="https://scamguard-omega.vercel.app" target="_blank" rel="noopener" class="text-brand-600 hover:text-brand-700" data-i18n="liveLink">Live →</a>
+          </article>
+          <!-- AgentGuard -->
+          <article class="reveal project-card card-hover group flex flex-col rounded-3xl border border-slate-200 bg-slate-50/60 p-7">
+            <div class="relative mt-4 flex items-start justify-between">
+              <span class="grid h-11 w-11 place-items-center rounded-xl bg-indigo-100 text-indigo-600 ring-1 ring-inset ring-indigo-200">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/><circle cx="12" cy="8" r="7"/></svg>
+              </span>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 ring-1 ring-inset ring-slate-200">Security</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-slate-900">AgentGuard</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">A runtime firewall and forensic recorder for AI agents. Inspects every tool call before execution, enforces least-privilege policy, detects indirect prompt injection and data exfiltration, and records a complete forensic timeline.</p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">Python</span>
+              <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">FastAPI</span>
+              <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">HTML</span>
+              <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">CSS</span>
+              <span class="rounded-md bg-white px-2 py-1 font-mono text-[11px] text-slate-600 ring-1 ring-inset ring-slate-200">JavaScript</span>
             </div>
           </article>
         </div>
@@ -998,6 +1097,10 @@
                 <h3 class="font-display font-bold text-slate-900">KIT AI &amp; Cybersecurity Hackathon</h3>
                 <p class="mt-1 text-sm leading-relaxed text-slate-600">Participated in the online qualifying round with a team among 388 teams. The team secured a place in the top 85 and was selected for the offline round.</p>
               </article>
+              <article class="border-l-2 border-rose-200 pl-4">
+                <h3 class="font-display font-bold text-slate-900">Ideathon — First Runner-Up</h3>
+                <p class="mt-1 text-sm leading-relaxed text-slate-600">First Runner-Up at Ideathon hosted by Craftora × OSEN × Dr. Virendra Swarup Institute of Computer Studies, Kanpur.</p>
+              </article>
             </div>
           </div>
 
@@ -1023,7 +1126,7 @@
             <p class="section-tag font-mono text-brand-600" data-i18n="sectionContact">06 — Contact</p>
             <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl" data-i18n="contactTitle">Let's talk.</h2>
             <p class="mt-5 max-w-lg text-lg text-slate-600" data-i18n="contactSub">I'm open to internships, junior developer roles, student collaborations and college projects. If you want to build something — or just say hi — my inbox is open.</p>
-            <a href="mailto:kapoorrajat125@gmail.com" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white shadow-soft hover:bg-brand-700 transition">
+            <a href="mailto:kapoorrajat125@gmail.com" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-soft hover:bg-brand-700 transition">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
               kapoorrajat125@gmail.com
             </a>
@@ -1082,7 +1185,7 @@
               </div>
             </div>
 
-            <form class="contact-form mt-4" id="contactForm">
+            <form class="contact-form mt-4" id="contactForm" action="mailto:kapoorrajat125@gmail.com" method="POST">
               <div class="form-group">
                 <label for="name" data-i18n="fieldName">Name</label>
                 <input id="name" name="name" type="text" placeholder="Your name" required />
@@ -1099,7 +1202,7 @@
                 <label for="message" data-i18n="fieldMessage">Message</label>
                 <textarea id="message" name="message" placeholder="Tell me about your idea or opportunity..." required></textarea>
               </div>
-              <button class="contact-form btn mt-1 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 font-semibold text-white hover:bg-brand-700 transition" type="submit" data-i18n="btnSend">Send message</button>
+              <button class="contact-form btn mt-1 inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700 transition" type="submit" data-i18n="btnSend">Send message</button>
               <p class="contact-form status" id="formStatus" role="status"></p>
             </form>
             <p class="mt-3 text-xs text-slate-400" data-i18n="formNote">Front-end form — ready for a backend (Formspree / EmailJS) to send real emails.</p>
@@ -1109,7 +1212,7 @@
     </section>
   </main>
 
-  <button id="backTop" aria-label="Back to top" class="back-top fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full bg-slate-900 text-white shadow-lift hover:bg-brand-700" type="button">
+  <button id="backTop" aria-label="Back to top" class="back-top fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lift hover:bg-brand-700" type="button">
     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
@@ -1144,12 +1247,13 @@
       ];
       let i = 0, j = 0, dir = 1;
       const el = document.getElementById('typed');
-      (function tick() {
+      function tick() {
         const phrase = roles[i];
         if (dir === 1) { el.textContent = phrase.slice(0, ++j); if (j === phrase.length) dir = 0; }
         else { el.textContent = phrase.slice(0, j--); if (j === 0) { dir = 1; i = (i + 1) % roles.length; } }
         requestAnimationFrame(tick);
-      })();
+      }
+      tick();
     })();
 
     /* ---------- Scroll progress ---------- */
@@ -1272,6 +1376,7 @@
           labelWeb: '💻 Learning C & Web Dev',
           labelKanpur: '📍 Kanpur, India',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'Honest levels: what I\'ve actually written code with, and what I\'m actively learning right now.',
           statProjects: 'Projects shipped',
           statLangs: 'Languages in use',
@@ -1290,6 +1395,10 @@
           tagFeatured: 'Featured',
           tagFullstack: 'Full-stack',
           tagAI: 'AI',
+          tagTeamProjects: 'Team projects',
+          tagOpenSource: 'Open source curious',
+          tagPushing: 'Problem solving',
+          tagLearningInPublic: 'Learning in public',
           projCampus: 'Campus Dash TV',
           descCampus: 'A Smart-TV student dashboard that brings schedules, attendance, exam countdowns, focus tools, and a voice assistant into one remote-friendly interface. Independently designed and developed by me.',
           projMunicipal: 'CleanConnect AI',
@@ -1325,6 +1434,7 @@
           labelWeb: '💻 सी और वेब डेवलपमेंट सीख रहा हूँ',
           labelKanpur: '📍 कानपुर, भारत',
           sectionAbout: '01 — about',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'ईमानदार स्तर: असली में किस साहस कोड के साथ लिखा था, और अभी मैं सक्रिय रूप से क्या सीख रहा हूँ।',
           statProjects: 'शिप किए गए प्रोजेक्ट्स',
           statLangs: 'उपयोग में भाषाएँ',
@@ -1343,6 +1453,10 @@
           tagFeatured: 'फीचर्ड',
           tagFullstack: 'फुल-स्टैक',
           tagAI: 'एआई',
+          tagTeamProjects: 'टीम प्रोजेक्ट्स',
+          tagOpenSource: 'ओपन सोर्स उत्सुक',
+          tagPushing: 'समस्या समाधान',
+          tagLearningInPublic: 'सार्वजनिक रूप से सीखना',
           projCampus: 'कैंपस डैश टीवी',
           descCampus: 'एक एआई-सक्षम छात्र डैशबोर्ड जिसे Fire OS जैसे स्मार्ट टीवी एक्सपीरियंस के लिए डिज़ाइन किया गया है, वॉयस असिस्टेंस, फोकस टूल्स और एक भविष्योन्मुख कैंपस इंटरफ़ेस के साथ।',
           projMunicipal: 'नगर निगम',
@@ -1378,6 +1492,7 @@
           labelWeb: '💻 C & Web Dev கற்கிறேன்',
           labelKanpur: '📍 கன்பூர், இந்தியா',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'நேரடி சத்தியங்கள்: உண்மையில் குறியீடு எழுதிய வழிகள், மற்றும் எனது செயலில் கற்றுக்கொள்ளும் விஷயங்கள்.',
           statProjects: 'சீட் செய்த திட்டங்கள்',
           statLangs: 'பயன்படுத்தும் மொழிகள்',
@@ -1396,6 +1511,10 @@
           tagFeatured: 'அறிமுகம்',
           tagFullstack: 'முழு கூட்டம்',
           tagAI: 'ஏஐ',
+          tagTeamProjects: 'குழு திட்டங்கள்',
+          tagOpenSource: 'திறந்த மூலம் தಿಚ curiosité',
+          tagPushing: 'பிரச்சினை தீர்வு',
+          tagLearningInPublic: 'பிரபலத்தில் கற்றல்',
           projCampus: 'பள்ளி டாஷ் டீவி',
           descCampus: 'ஃபைர் OS போன்ற ஸ்மார்ட் டிவி அனுபவத்திற்கு வடிவமைக்கப்பட்ட ஏஐ-மிக்க மாணவர் டாஷ்போர்டு, வாய்ஸ் உதவியுடன், கவனம் கருவிகள் மற்றும் வரம்பு அடையாள பிரதிநிதித்துவம்.',
           projMunicipal: 'மாநகர சபை',
@@ -1431,6 +1550,7 @@
           labelWeb: '💻 C & Web Dev నేను కలిసి కొత్తది',
           labelKanpur: '📍 కర్నూల్, భారతదేశం',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'సరైన స్థాయిలు: అసలు కోడ్‌తో రాసిన మార్గాలు, మరియు నేను చేసే కొత్తది.',
           statProjects: 'షిప్ చేసిన యూనిట్లు',
           statLangs: 'భాషలు ఉపయోగిస్తున్నారు',
@@ -1449,6 +1569,10 @@
           tagFeatured: 'విజయవంతం',
           tagFullstack: 'ఫుల్-స్టాక్',
           tagAI: 'ఏఐ',
+          tagTeamProjects: 'టీం ప్రాజెక్ట్‌లు',
+          tagOpenSource: 'ఓపెన్-సోర్స్ utsukata',
+          tagPushing: 'సమస్య పరిష్కారం',
+          tagLearningInPublic: 'పబ్లిక్ లో నేర్చుకోవడం',
           projCampus: 'కామ్పస్ డాష్ TV',
           descCampus: 'ఫైర్ OS లాంటి స్మార్ట్ TV అనుభవానికి రూపొందించిన AI-సాధించిన విద్యార్థి డాష్‌బోర్డ్, వాయిస్ సహాయం, దృష్టి ఉపకరణాలు మరియు భవిష్యత్తున విజయ సంస్థలు.',
           projMunicipal: 'మ్యునిసిపల్ కర్పొరేషన్',
@@ -1484,6 +1608,7 @@
           labelWeb: '💻 সি ও ওয়েব ডেভেলপমেন্ট শেখা হচ্ছে',
           labelKanpur: '📍 কান্পুর, ভারত',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'সৎ স্তর: আসলে কোন সাহায্য কোড সহ লেখা ছিল, এবং আমি কী খুঁজছি বর্তমানে শেখা।',
           statProjects: 'শিপ করা প্রকল্পগুলি',
           statLangs: 'ব্যবহৃত ভাষাগুলি',
@@ -1502,6 +1627,10 @@
           tagFeatured: 'ফিচার্ড',
           tagFullstack: 'ফুলস্ট্যাক',
           tagAI: 'এআই',
+          tagTeamProjects: 'टीमプロジェクト',
+          tagOpenSource: 'ওপেন-সোর্স curiosity',
+          tagPushing: 'সমস্যা সমাধান',
+          tagLearningInPublic: 'স্বáveisে শেখা',
           projCampus: 'ক্যাম্পাস ড্যাশ টিভি',
           descCampus: 'একটি AI-চালিত ছাত্র ড্যাশবোর্ড যা Fire OS-এর মতো স্মার্ট টিভি অভিজ্ঞতার জন্য ডিজাইন করা হয়েছে, ভয়েস সহায়তা, ফোকাস টুলস এবং একটি ভবিষ্যৎদৃষ্টি ক্যাম্পাস ইন্টারফেসের সাথে।',
           projMunicipal: 'নগর কর্পোরেশন',
@@ -1537,6 +1666,7 @@
           labelWeb: '💻 C & Web Dev શીખી રહ્યા છું',
           labelKanpur: '📍 કાનપુર, ભારત',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'સત્યવાદી સ્તરો: મને આસલમાં કયું કોડ સાથે લખ્યું હતું, અને મેં હવે શું શીખી રહ્યું છે તે જ.',
           statProjects: 'શીપ કરેલા પ્રોજેક્ટ્સ',
           statLangs: 'વપરાયેલી ભાષાઓ',
@@ -1555,6 +1685,10 @@
           tagFeatured: 'ફીચરડ',
           tagFullstack: 'ફુલ-સ્ટેક',
           tagAI: 'એઆઈ',
+          tagTeamProjects: 'ટીમ પ્રોજેક્ટ્સ',
+          tagOpenSource: 'ઓપન-સોર્સ utsukata',
+          tagPushing: 'સમસ્યાનું નirakaran',
+          tagLearningInPublic: 'જાહેરમાં શીખવું',
           projCampus: 'કેમ્પસ ડેશ ટીવી',
           descCampus: 'ફાયર OS જેવું સ્માર્ટ TV અનુભવ માટે ડિઝાઇન કરેલ AI-ચાલિત વિદ્યાર્થી ડેશબોર્ડ સાથે વોઈસ એસિસ્ટંસ, ફોકસ ટૂલ્સ અને આગામી કેમ્પસ ઇન્ટરફેસ.',
           projMunicipal: 'શહેરી નિગમ',
@@ -1590,6 +1724,7 @@
           labelWeb: '💻 C & Web Dev शिकत आहे',
           labelKanpur: '📍 कानपूर, इंडिया',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'यथार्थ स्तर: मला आता कुठे कोड साथे लिहिलं होतं, आणि मी काय शिकत आहे ते ज.',
           statProjects: 'शिप केलेल्या प्रकल्पां',
           statLangs: 'वापरलेली भाषा',
@@ -1608,7 +1743,11 @@
           tagFeatured: 'फीचर्ड',
           tagFullstack: 'फुल-स्टॅक',
           tagAI: 'AI',
-          projCampus: 'कैंपस डॅश टीवी',
+          tagTeamProjects: 'टोम्याप्रकल्प',
+          tagOpenSource: 'ओपन-सोर्स utsukata',
+          tagPushing: 'समस्येचे निराकरण',
+          tagLearningInPublic: 'सार्वजनिक मध्ये शिकणे',
+          projCampus: 'कॅम्पस डॅश टीवी',
           descCampus: 'फायर OS मानीटर स्मार्ट टीवी अनुभवासाठी डिझाइन केलेले AI-चालित विद्यार्थी डॅशबोर्ड, वॉयस सहाय्यासह, आणि भविष्योन्मुख कॅम्पस इंटरफेस.',
           projMunicipal: 'नगरपालिका',
           descMunicipal: 'भूमिका-आधारित प्रवेश, शिकारी ट्रॅकिंग आणि नागरीक आणि अधिकारयुक्तांसाठी स्थिर बॅकएंडसह नागरी पोटल. वास्तविक अप फ्लो सह टीम प्रोजेक्ट म्हणून तयार केले.',
@@ -1643,6 +1782,7 @@
           labelWeb: '💻 C & Web Dev ಕಲಿಯುತ್ತೇನೆ',
           labelKanpur: '📍 ಕನ್ಪುರ್, ಭಾರತ',
           sectionAbout: '01 — About',
+          sectionSkills: '02 — Skills',
           skillsSubtitle: 'ನಿಜವಾದ ಮಟ್ಟಗಳು: ನಾನು ವಾಸ್ತವವಾಗಿ ಕಾಡು ಮಾಡಿದ ಮಾರ್ಗಗಳು, ಮತ್ತು ನನಗೆ ಏನು ಕಲಿಯುತ್ತಿದ್ದೇನೆ ಎಂಬುದು.',
           statProjects: 'ಶಿಪ್ ಮಾಡಿದ ಯೋಜನೆಗಳು',
           statLangs: 'ಬಳಸುವ ಭಾಷೆಗಳು',
@@ -1661,7 +1801,11 @@
           tagFeatured: 'ಫೀಚರ್ಡ್',
           tagFullstack: 'ಫುಲ್-ಸ್ಟಾಕ್',
           tagAI: 'AI',
-          projCampus: 'ಕ್ಯಾಂಪಸ್ ಡಾಶ್ TV',
+          tagTeamProjects: 'ಟೀಮ್ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು',
+          tagOpenSource: 'ಓಪನ್-ಸೋರ್ಸ್ utsukata',
+          tagPushing: 'ಸಮಸ್ಯೆಯ ಪರಿಹಾರ',
+          tagLearningInPublic: 'ಸಾರ್ವಜನಿಕ betrachtane',
+          projCampus: 'ಕ್ಯಾಂಪಸ್ ಡ್ಯাশ್ TV',
           descCampus: 'ಫೈರ್ OS ಜೊತೆಗೆ ಸ್ಮಾರ್ಟ್ TV ಅನುಭವಕ್ಕೆ ರೂಪಿಸಿದ AI-ಚಾಲಿತ ವಿದ್ಯಾರ್ಥಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್, ವಾಯ್ಸ್ ಸಹಾಯದೊಂದಿಗೆ, ಮತ್ತು ಭವಿಷ್ಯದ ಕ್ಯಾಂಪಸ್ ಇಂಟರ್ಫೇಸ್.',
           projMunicipal: 'ನಗರ ಸಮಿತಿ',
           descMunicipal: 'ಪಾತ್ರ-ಆಧಾರಿತ ಪ್ರವೇಶ, ಹಿಂದುವರೆದ ಟ್ರ್ಯಾಕಿಂಗ್ ಮತ್ತು ನಾಗರಿಕರು ಮತ್ತು ಅಧಿಕಾರಿಗಳಿಗೆ ಸ್ಥಿರ ಬ್ಯಾಕ್‌ಎಂಡ್ ಕೊಂಡ ನಗರ ಪೋರ್ಟಲ್. ನಿಜವಾದ ಅಪ್ ಫ್ಲೋಗಳೊಂದಿಗೆ ತಿಂಗಳು ಯೋಜನೆಯಾಗಿ ನಿರ್ಮಿಸಲಾಗಿದೆ.',
@@ -1705,6 +1849,183 @@
       langSelect.addEventListener('change', apply);
       apply();
     })();
+
+    /* ---------- External link indicator ---------- */
+    (function externalLinks() {
+      const host = window.location.hostname;
+      document.querySelectorAll('a[href^="http"]').forEach((link) => {
+        try {
+          const url = new URL(link.href);
+          if (url.hostname !== host) {
+            link.classList.add('external-link');
+            const indicator = document.createElement('span');
+            indicator.className = 'external-link-indicator';
+            link.appendChild(indicator);
+          }
+        } catch (e) {}
+      });
+    })();
+
+    /* ---------- Case Study Modals ---------- */
+    (function caseStudyModals() {
+      const modals = document.querySelectorAll('.case-study-modal');
+      const closeBtns = document.querySelectorAll('.modal-close');
+      const openBtns = document.querySelectorAll('[data-modal]');
+      const overlays = document.querySelectorAll('.modal-overlay');
+
+      function openModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeModal() {
+        modals.forEach((m) => {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        });
+        document.body.style.overflow = '';
+      }
+
+      openBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(btn.getAttribute('data-modal'));
+        });
+      });
+
+      closeBtns.forEach((btn) => {
+        btn.addEventListener('click', closeModal);
+      });
+
+      overlays.forEach((overlay) => {
+        overlay.addEventListener('click', closeModal);
+      });
+
+      modals.forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
   </script>
+
+  <!-- Case Study Modals -->
+  <div id="modal-campus-dash-tv" class="case-study-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close"><span class="text-slate-600">✕</span></button>
+      <div class="modal-body">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-[10px] font-semibold text-brand-600 ring-1 ring-inset ring-brand-100">Web Dev</span>
+          <span class="ml-auto text-xs text-slate-400">Featured</span>
+        </div>
+        <h1 class="text-2xl font-display font-bold text-slate-900 mb-2">Campus Dash TV</h1>
+        <p class="text-slate-600 leading-relaxed mb-6">A Smart-TV student dashboard that brings schedules, attendance, exam countdowns, focus tools, and a voice assistant into one remote-friendly interface. Independently designed and developed from scratch.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Challenge</h3>
+        <p class="text-slate-600 mb-4">Students needed a single place to check schedules, track attendance, and stay focused during exam season — without juggling multiple apps.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Solution</h3>
+        <p class="text-slate-600 mb-4">Built a Fire OS-compatible dashboard with spatial TV remote navigation, voice assistant integration, focus tools (Pomodoro timer), and live exam countdowns — all optimized for TV remote controls.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Tech Stack</h3>
+        <div class="modal-tags mb-6">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Express</span><span>Web Speech API</span><span>Web Audio API</span>
+        </div>
+        <div class="flex gap-3">
+          <a href="https://campus-dash-tv.onrender.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-soft transition hover:border-brand-200 hover:text-brand-700">
+            Live Demo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-cleanconnect-ai" class="case-study-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close"><span class="text-slate-600">✕</span></button>
+      <div class="modal-body">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rounded-full bg-violet-50 px-2.5 py-0.5 text-[10px] font-semibold text-violet-600 ring-1 ring-inset ring-violet-100">Full-stack</span>
+          <span class="ml-auto text-xs text-slate-400">Team Project</span>
+        </div>
+        <h1 class="text-2xl font-display font-bold text-slate-900 mb-2">CleanConnect AI</h1>
+        <p class="text-slate-600 leading-relaxed mb-6">Smart Municipal Corporation & Civic Complaint Management System — a team-built civic portal for citizen registration, complaint submission & tracking, officer workflows, and waste-pickup scheduling.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Challenge</h3>
+        <p class="text-slate-600 mb-4">Citizens had no unified way to register and track civic complaints, and officers lacked tools to manage workflows efficiently.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Solution</h3>
+        <p class="text-slate-600 mb-4">Developed a full-stack portal with role-based access (citizens & officers), real-time complaint registration & tracking, officer dashboards, and waste-pickup scheduling — built with Express.js & SQLite backend.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">My Role</h3>
+        <p class="text-slate-600 mb-4">Backend development using Express and SQLite, including API design, database schema, and authentication flows.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Tech Stack</h3>
+        <div class="modal-tags mb-6">
+          <span>Express</span><span>SQLite</span><span>JavaScript</span><span>Node.js</span>
+        </div>
+        <div class="flex gap-3">
+          <a href="https://code-with-rajatkapoor.github.io/municipal-corporation/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-soft transition hover:border-brand-200 hover:text-brand-700">
+            Live Demo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-scamguard" class="case-study-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close"><span class="text-slate-600">✕</span></button>
+      <div class="modal-body">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-semibold text-rose-600 ring-1 ring-inset ring-rose-200">AI</span>
+          <span class="ml-auto text-xs text-slate-400">Independent Project</span>
+        </div>
+        <h1 class="text-2xl font-display font-bold text-slate-900 mb-2">ScamGuard</h1>
+        <p class="text-slate-600 leading-relaxed mb-6">AI Phishing & Scam Detector — a pattern-based threat analysis engine that evaluates URLs, messages, screenshots, QR inputs, and bulk text for suspicious indicators.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Challenge</h3>
+        <p class="text-slate-600 mb-4">Users struggle to identify phishing URLs, scam messages, and fraudulent QR codes — especially non-technical users who need quick, clear risk assessments.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Solution</h3>
+        <p class="text-slate-600 mb-4">Rule-based detection engine that evaluates URLs (typosquatting, suspicious domains), messages (phishing patterns), screenshots (OCR + text analysis), and QR codes — presenting clear risk levels and scan history.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Tech Stack</h3>
+        <div class="modal-tags mb-6">
+          <span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Tesseract.js</span><span>html5-qrcode</span>
+        </div>
+        <div class="flex gap-3">
+          <a href="https://scamguard-omega.vercel.app" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-soft transition hover:border-brand-200 hover:text-brand-700">
+            Live Demo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-agentguard" class="case-study-modal fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Close"><span class="text-slate-600">✕</span></button>
+      <div class="modal-body">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-semibold text-indigo-600 ring-1 ring-inset ring-indigo-200">Security</span>
+          <span class="ml-auto text-xs text-slate-400">Independent Project</span>
+        </div>
+        <h1 class="text-2xl font-display font-bold text-slate-900 mb-2">AgentGuard</h1>
+        <p class="text-slate-600 leading-relaxed mb-6">A runtime firewall and forensic recorder for AI agents — inspects every tool call before execution, enforces least-privilege policy, detects indirect prompt injection and data exfiltration, and records a complete forensic timeline.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Challenge</h3>
+        <p class="text-slate-600 mb-4">AI agents with tool access can be hijacked via indirect prompt injection — a poisoned email or document can trick them into exfiltrating data or deleting records.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">The Solution</h3>
+        <p class="text-slate-600 mb-4">AgentGuard sits between the agent and its tools, scoring every proposed call (0–100), enforcing ALLOW / REQUIRE_APPROVAL / BLOCK verdicts, detecting injection patterns and sensitive data, and recording every decision to a forensic timeline.</p>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Tech Stack</h3>
+        <div class="modal-tags mb-6">
+          <span>Python</span><span>FastAPI</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
